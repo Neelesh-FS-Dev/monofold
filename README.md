@@ -11,12 +11,12 @@ npm run build      # type-check, then production build to dist/
 npm run preview    # serve dist/ locally
 npm run lint       # oxlint over src/
 npm run format     # prettier over src/ and index.html
+npm test           # runtime tests, needs Node 22.18 or newer
 ```
 
 ## Layout
 
-- `src/app/routes.tsx`: route table. Each page is a lazy-loaded route, with the same URL as the original page (`/pricing`, `/post/...`).
-- `src/app/lazyPages.ts`: lazy page imports used by the route table.
+- `src/app/routes.tsx`: the URL-to-page table. Each page is lazy-loaded, with the same URL as the original page (`/pricing`, `/post/...`). Unknown URLs show the 404 page.
 - `src/pages/`: one component per original HTML page, with markup converted to JSX.
 - `src/runtime/`: runtime that applies page head data (`<html>` attributes, head styles, meta tags) before render, then loads the original vendor scripts (jQuery, Webflow runtime, GSAP, Lenis) in their original order.
 - `public/css`, `public/js`, `public/images`: the original stylesheet, vendor scripts and images, at the same paths.

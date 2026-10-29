@@ -147,7 +147,7 @@ export default function BackendEngineer() {
                     id="wf-form-Careers-Form"
                     name="wf-form-Careers-Form"
                     data-name="Careers Form"
-                    method="get"
+                    method="post"
                     className="form-ct-page-career"
                     data-wf-page-id="6a9fe26ea1a780f1be3dbd7a"
                     data-wf-element-id="c750827c-dc61-9259-9938-49e3a1c427f8"

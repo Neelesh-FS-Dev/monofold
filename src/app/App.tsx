@@ -1,8 +1,15 @@
-import { RouterProvider, createBrowserRouter } from 'react-router';
-import { routes } from './routes';
-
-const router = createBrowserRouter(routes);
+import { Suspense } from 'react';
+import { RuntimeStarter } from '../runtime/RuntimeStarter';
+import { normalizePath } from '../runtime/runtime';
+import { pages } from './routes';
 
 export default function App() {
-  return <RouterProvider router={router} />;
+  const Page = pages[normalizePath(window.location.pathname)] ?? pages['/404'];
+
+  return (
+    <Suspense fallback={null}>
+      <Page />
+      <RuntimeStarter />
+    </Suspense>
+  );
 }

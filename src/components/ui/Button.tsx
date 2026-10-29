@@ -20,6 +20,7 @@ export function Button({ href, label, variant = 'base', external = false, active
       data-wf--button-style-one--variant={variant}
       href={href}
       target={external ? '_blank' : undefined}
+      rel={external ? 'noopener noreferrer' : undefined}
       {...(active ? { 'aria-current': 'page' as const } : {})}
       className={classes('button-style-1', style.button, 'w-inline-block', active && 'w--current')}
     >

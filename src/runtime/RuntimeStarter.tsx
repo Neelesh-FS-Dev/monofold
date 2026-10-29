@@ -7,9 +7,7 @@ import { runPageRuntime } from './runtime';
  */
 export function RuntimeStarter() {
   useEffect(() => {
-    runPageRuntime(window.location.pathname).catch((error: unknown) => {
-      console.error('Legacy page runtime failed to start', error);
-    });
+    void runPageRuntime(window.location.pathname);
   }, []);
 
   return null;

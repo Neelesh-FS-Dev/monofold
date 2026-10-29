@@ -14,6 +14,7 @@ export function SiteFooter({ currentPath, pageId }: { currentPath: string; pageI
                 href="https://www.behance.net/"
                 {...current('https://www.behance.net/')}
                 target="_blank"
+                rel="noopener noreferrer"
                 className={navClass('icon-link w-inline-block', 'https://www.behance.net/')}
               >
                 <img src="/images/be2.svg" loading="lazy" alt="behance" className="ic1" />
@@ -23,6 +24,7 @@ export function SiteFooter({ currentPath, pageId }: { currentPath: string; pageI
                 href="https://www.linkedin.com/"
                 {...current('https://www.linkedin.com/')}
                 target="_blank"
+                rel="noopener noreferrer"
                 className={navClass('icon-link w-inline-block', 'https://www.linkedin.com/')}
               >
                 <img src="/images/in2.svg" loading="lazy" alt="linkedin" className="ic1" />
@@ -32,6 +34,7 @@ export function SiteFooter({ currentPath, pageId }: { currentPath: string; pageI
                 href="https://www.facebook.com/"
                 {...current('https://www.facebook.com/')}
                 target="_blank"
+                rel="noopener noreferrer"
                 className={navClass('icon-link w-inline-block', 'https://www.facebook.com/')}
               >
                 <img src="/images/f2.svg" loading="lazy" alt="facebook" className="ic1" />
@@ -41,6 +44,7 @@ export function SiteFooter({ currentPath, pageId }: { currentPath: string; pageI
                 href="https://x.com/"
                 {...current('https://x.com/')}
                 target="_blank"
+                rel="noopener noreferrer"
                 className={navClass('icon-link w-inline-block', 'https://x.com/')}
               >
                 <img src="/images/x2.svg" loading="lazy" alt="X" className="ic1" />
@@ -79,7 +83,7 @@ export function SiteFooter({ currentPath, pageId }: { currentPath: string; pageI
                 id="wf-form-Newsletter-Form"
                 name="wf-form-Newsletter-Form"
                 data-name="Newsletter Form"
-                method="get"
+                method="post"
                 data-wf-page-id={pageId}
                 data-wf-element-id="b39cd53f-3487-29f8-2f25-3ebcb892694b"
               >
@@ -240,6 +244,7 @@ export function SiteFooter({ currentPath, pageId }: { currentPath: string; pageI
                 href="https://monofold.invalid/templates/designers/caseflow"
                 {...current('https://monofold.invalid/templates/designers/caseflow')}
                 target="_blank"
+                rel="noopener noreferrer"
                 className={navClass('link-brand', 'https://monofold.invalid/templates/designers/caseflow')}
               >
                 © 2026 CaseFlow. All Rights Reserved.
@@ -248,6 +253,7 @@ export function SiteFooter({ currentPath, pageId }: { currentPath: string; pageI
                 href="https://monofold.invalid/"
                 {...current('https://monofold.invalid/')}
                 target="_blank"
+                rel="noopener noreferrer"
                 className={navClass('link-brand', 'https://monofold.invalid/')}
               >
                 Powered by MonoFold

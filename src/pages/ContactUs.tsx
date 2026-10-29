@@ -33,7 +33,7 @@ export default function ContactUs() {
                         id="wf-form-Contact-Form"
                         name="wf-form-Contact-Form"
                         data-name="Contact Form"
-                        method="get"
+                        method="post"
                         className="form-ct-page"
                         data-wf-page-id="6aa0c741b785a137b7ff95f4"
                         data-wf-element-id="a33ed728-4d30-b98e-f6ce-3e4be6a6131a"

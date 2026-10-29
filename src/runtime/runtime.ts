@@ -1,5 +1,5 @@
-import { pageRuntime } from './pageRuntime';
-import type { InlineStep, InlineStepId, PageMeta, PageRuntime, ScriptStep } from './types';
+import { pageRuntime } from './pageRuntime.ts';
+import type { InlineStep, InlineStepId, PageMeta, PageRuntime, ScriptStep } from './types.ts';
 
 type LenisInstance = { destroy: () => void };
 
@@ -48,12 +48,13 @@ const inlineSteps: Record<InlineStepId, () => void> = {
   },
 };
 
-function normalizePath(pathname: string): string {
+export function normalizePath(pathname: string): string {
   return pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
 }
 
-export function getPageRuntime(pathname: string): PageRuntime | undefined {
-  return pageRuntime[normalizePath(pathname)];
+// Unknown URLs use the 404 page's data, so its scripts and head still apply.
+export function getPageRuntime(pathname: string): PageRuntime {
+  return pageRuntime[normalizePath(pathname)] ?? pageRuntime['/404'];
 }
 
 function setMetaTag(attribute: 'name' | 'property', key: string, content: string): void {
@@ -81,12 +82,7 @@ function markTouchSupport(): void {
   // The legacy export marks touch devices with these classes; the page CSS depends on them.
   const root = document.documentElement;
   root.classList.add('w-mod-js');
-  const hasDocumentTouch = 'DocumentTouch' in window;
-  if (
-    'ontouchstart' in window ||
-    (hasDocumentTouch &&
-      document instanceof (window as unknown as { DocumentTouch: typeof Document }).DocumentTouch)
-  ) {
+  if ('ontouchstart' in window) {
     root.classList.add('w-mod-touch');
   }
 }
@@ -94,7 +90,6 @@ function markTouchSupport(): void {
 /** Applies the page's <html> attributes, head styles and metadata. Runs before the first render. */
 export function applyPageHead(pathname: string): void {
   const page = getPageRuntime(pathname);
-  if (!page) return;
 
   for (const [name, value] of Object.entries(page.htmlAttrs)) {
     document.documentElement.setAttribute(name, value);
@@ -133,18 +128,25 @@ function isGsapStep(step: ScriptStep | InlineStep): boolean {
   return step.type === 'inline' ? step.id === 'gsap' : GSAP_PLUGIN.test(step.src);
 }
 
-/** Loads the legacy vendor scripts and runs their init steps. GSAP goes first; the rest keep legacy order. */
+/**
+ * Loads the legacy vendor scripts and runs their init steps. GSAP goes first; the rest keep legacy order.
+ * A failed step is logged and the rest still run, so one missing file does not stop the menu and animations.
+ */
 export async function runPageRuntime(pathname: string): Promise<void> {
-  const page = getPageRuntime(pathname);
-  if (!page || runtimeStarted) return;
+  if (runtimeStarted) return;
   runtimeStarted = true;
 
+  const page = getPageRuntime(pathname);
   const steps = [...page.steps.filter(isGsapStep), ...page.steps.filter((step) => !isGsapStep(step))];
   for (const step of steps) {
-    if (step.type === 'script') {
-      await loadScript(step);
-    } else {
-      inlineSteps[step.id]();
+    try {
+      if (step.type === 'script') {
+        await loadScript(step);
+      } else {
+        inlineSteps[step.id]();
+      }
+    } catch (error: unknown) {
+      console.error('Legacy page runtime step failed', step, error);
     }
   }
 }

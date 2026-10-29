@@ -25,6 +25,7 @@ export function SiteSidebarDrawer({ socialLinks }: SiteSidebarDrawerProps) {
           <a
             href={socialLinks[0].href}
             target={socialLinks[0].target}
+            rel="noopener noreferrer"
             className="icon-link has-a-border w-inline-block"
           >
             <img src="/images/be2.svg" loading="lazy" alt="Behance" className="ic1 has-a-border-2" />
@@ -33,6 +34,7 @@ export function SiteSidebarDrawer({ socialLinks }: SiteSidebarDrawerProps) {
           <a
             href={socialLinks[1].href}
             target={socialLinks[1].target}
+            rel="noopener noreferrer"
             className="icon-link has-a-border-4 w-inline-block"
           >
             <img src="/images/in2.svg" loading="lazy" alt="LinkedIn" className="ic1 has-a-border-5" />
@@ -41,6 +43,7 @@ export function SiteSidebarDrawer({ socialLinks }: SiteSidebarDrawerProps) {
           <a
             href={socialLinks[2].href}
             target={socialLinks[2].target}
+            rel="noopener noreferrer"
             className="icon-link has-a-border-7 w-inline-block"
           >
             <img src="/images/f2.svg" loading="lazy" alt="FaceBook" className="ic1 has-a-border-8" />
@@ -49,6 +52,7 @@ export function SiteSidebarDrawer({ socialLinks }: SiteSidebarDrawerProps) {
           <a
             href={socialLinks[3].href}
             target={socialLinks[3].target}
+            rel="noopener noreferrer"
             className="icon-link has-a-border-10 w-inline-block"
           >
             <img src="/images/x2.svg" loading="lazy" alt="X" className="ic1 has-a-border-11" />
