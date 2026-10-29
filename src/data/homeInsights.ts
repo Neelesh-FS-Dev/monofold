@@ -1,0 +1,58 @@
+import type { InsightPost } from '../types/insight';
+
+export const homeInsightPosts: InsightPost[] = [
+  {
+    slug: 'from-concept-to-digital-experience',
+    day: '12',
+    month: 'Sep',
+    category: 'Design / Development',
+    title: 'From Concept To Digital Experience',
+    excerpt: 'Learn how strategic thinking and creative design work together to build brands.',
+    image: '/images/p8.webp',
+  },
+  {
+    slug: 'why-great-brands-feel-different',
+    day: '12',
+    month: 'Sep',
+    category: 'Strategy / Branding',
+    title: 'Why Great Brands Feel Different',
+    excerpt: 'Discover practical insights for creating consistent brands ...',
+    image: '/images/p7.webp',
+  },
+  {
+    slug: 'designing-experiences-that-matter',
+    day: '12',
+    month: 'Sep',
+    category: 'Design / Innovation',
+    title: 'Designing Experiences That Matter',
+    excerpt: 'Learn how thoughtful design and strategy can transform ideas into distinctive .',
+    image: '/images/p6.webp',
+  },
+  {
+    slug: 'ideas-that-shape-what-comes-next',
+    day: '12',
+    month: 'Sep',
+    category: 'Creative / Strategy',
+    title: 'Ideas That Shape What Comes Next',
+    excerpt: 'Explore creative approaches that help businesses build stronger brands .',
+    image: '/images/p5.webp',
+  },
+  {
+    slug: 'the-art-of-meaningful-digital-design',
+    day: '12',
+    month: 'Sep',
+    category: 'Innovation / Development',
+    title: 'The Art of Meaningful Digital Design',
+    excerpt: 'Discover the ideas and strategies behind memorable brands and meaningful .',
+    image: '/images/p4.webp',
+  },
+  {
+    slug: 'building-brands-that-truly-stand-out',
+    day: '11',
+    month: 'Sep',
+    category: 'Innovation / Development',
+    title: 'Building Brands That Truly Stand Out',
+    excerpt: 'Explore the principles behind distinctive brand identities and how strategic creativity.',
+    image: '/images/p3.webp',
+  },
+];

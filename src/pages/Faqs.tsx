@@ -1,3 +1,5 @@
+import { Fragment } from 'react';
+import { faqPageGroups } from '../data/faqPage';
 import { Button } from '../components/ui/Button';
 import { SiteSidebarDrawer } from '../components/layout/SiteSidebarDrawer';
 import { SiteFooter } from '../components/layout/SiteFooter';
@@ -40,284 +42,50 @@ export default function Faqs() {
             <div className="container">
               <div className="faqs-col-wrap">
                 <div className="faqs-col-1">
-                  <h2 className="heading title-faq _1">Everything You Need To Know</h2>
-                  <div
-                    data-wf--accordion-item--variant="base"
-                    data-wf-component-id="c477ffc5-8bd0-d991-ed60-a6becf3458c2"
-                    data-wf-variant-state="base"
-                    className="accordion-item"
-                  >
-                    <div className="accordion-item-inner">
-                      <div className="bg-acc"></div>
-                      <div className="accordion-header accordion-action1">
-                        <div className="step">
-                          <div>
-                            01
-                            <br
-                              data-wf-component-id="c477ffc5-8bd0-d991-ed60-a6becf3458c2"
-                              data-wf-variant-state="base"
-                            />
+                  {faqPageGroups.map((group) => (
+                    <Fragment key={group.index}>
+                      <h2 className={`heading title-faq _${group.index}`}>{group.heading}</h2>
+                      {group.items.map((item, index) => (
+                        <div
+                          key={item.question}
+                          data-wf--accordion-item--variant="base"
+                          data-wf-component-id="c477ffc5-8bd0-d991-ed60-a6becf3458c2"
+                          data-wf-variant-state="base"
+                          className="accordion-item"
+                        >
+                          <div className="accordion-item-inner">
+                            <div className="bg-acc"></div>
+                            <div className="accordion-header accordion-action1">
+                              <div className="step">
+                                <div>
+                                  {String(index + 1).padStart(2, '0')}
+                                  {index === 0 && (
+                                    <br
+                                      data-wf-component-id="c477ffc5-8bd0-d991-ed60-a6becf3458c2"
+                                      data-wf-variant-state="base"
+                                    />
+                                  )}
+                                </div>
+                              </div>
+                              <div className="accordion-title">
+                                {item.question}
+                                {item.titleBreak && <br />}
+                              </div>
+                              <div className="accordion-icon">
+                                <div className="accordion-icon-plus _1"></div>
+                                <div className="accordion-icon-plus _2"></div>
+                              </div>
+                            </div>
+                            <div className="accordion-content">
+                              <div className="accordion-content-inner">
+                                <div>{item.answer}</div>
+                              </div>
+                            </div>
                           </div>
                         </div>
-                        <div className="accordion-title">
-                          What Industries Do You Work With?
-                          <br />
-                        </div>
-                        <div className="accordion-icon">
-                          <div className="accordion-icon-plus _1"></div>
-                          <div className="accordion-icon-plus _2"></div>
-                        </div>
-                      </div>
-                      <div className="accordion-content">
-                        <div className="accordion-content-inner">
-                          <div>
-                            Absolutely. We can tailor our services and deliverables to match your specific
-                            needs, goals, timeline, and budget, creating a package that fits your project
-                            perfectly.
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div
-                    data-wf--accordion-item--variant="base"
-                    data-wf-component-id="c477ffc5-8bd0-d991-ed60-a6becf3458c2"
-                    data-wf-variant-state="base"
-                    className="accordion-item"
-                  >
-                    <div className="accordion-item-inner">
-                      <div className="bg-acc"></div>
-                      <div className="accordion-header accordion-action1">
-                        <div className="step">
-                          <div>02</div>
-                        </div>
-                        <div className="accordion-title">Can I request a custom package?</div>
-                        <div className="accordion-icon">
-                          <div className="accordion-icon-plus _1"></div>
-                          <div className="accordion-icon-plus _2"></div>
-                        </div>
-                      </div>
-                      <div className="accordion-content">
-                        <div className="accordion-content-inner">
-                          <div>
-                            We keep you involved at key stages, sharing progress, gathering feedback, and
-                            making sure the creative direction stays aligned with your goals, expectations,
-                            and overall vision.
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div
-                    data-wf--accordion-item--variant="base"
-                    data-wf-component-id="c477ffc5-8bd0-d991-ed60-a6becf3458c2"
-                    data-wf-variant-state="base"
-                    className="accordion-item"
-                  >
-                    <div className="accordion-item-inner">
-                      <div className="bg-acc"></div>
-                      <div className="accordion-header accordion-action1">
-                        <div className="step">
-                          <div>03</div>
-                        </div>
-                        <div className="accordion-title">Do you work with clients remotely?</div>
-                        <div className="accordion-icon">
-                          <div className="accordion-icon-plus _1"></div>
-                          <div className="accordion-icon-plus _2"></div>
-                        </div>
-                      </div>
-                      <div className="accordion-content">
-                        <div className="accordion-content-inner">
-                          <div>
-                            Yes, we work with clients remotely through clear communication, regular updates,
-                            and collaborative tools, making it easy to stay connected throughout every stage
-                            of the project.
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div
-                    data-wf--accordion-item--variant="base"
-                    data-wf-component-id="c477ffc5-8bd0-d991-ed60-a6becf3458c2"
-                    data-wf-variant-state="base"
-                    className="accordion-item"
-                  >
-                    <div className="accordion-item-inner">
-                      <div className="bg-acc"></div>
-                      <div className="accordion-header accordion-action1">
-                        <div className="step">
-                          <div>04</div>
-                        </div>
-                        <div className="accordion-title">Do you offer ongoing creative support?</div>
-                        <div className="accordion-icon">
-                          <div className="accordion-icon-plus _1"></div>
-                          <div className="accordion-icon-plus _2"></div>
-                        </div>
-                      </div>
-                      <div className="accordion-content">
-                        <div className="accordion-content-inner">
-                          <div>
-                            Yes, we can provide ongoing creative support after launch, helping with updates,
-                            new content, design improvements, and additional creative needs as your business
-                            continues to grow.
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div
-                    data-wf--accordion-item--variant="base"
-                    data-wf-component-id="c477ffc5-8bd0-d991-ed60-a6becf3458c2"
-                    data-wf-variant-state="base"
-                    className="accordion-item"
-                  >
-                    <div className="accordion-item-inner">
-                      <div className="bg-acc"></div>
-                      <div className="accordion-header accordion-action1">
-                        <div className="step">
-                          <div>05</div>
-                        </div>
-                        <div className="accordion-title">Can you help with strategy as well as design?</div>
-                        <div className="accordion-icon">
-                          <div className="accordion-icon-plus _1"></div>
-                          <div className="accordion-icon-plus _2"></div>
-                        </div>
-                      </div>
-                      <div className="accordion-content">
-                        <div className="accordion-content-inner">
-                          <div>
-                            Absolutely. We combine creative thinking with strategic insights to build
-                            solutions that not only look great but also support your brand, audience, and
-                            long-term business goals.
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <h2 className="heading title-faq _2">Answers That Matter</h2>
-                  <div
-                    data-wf--accordion-item--variant="base"
-                    data-wf-component-id="c477ffc5-8bd0-d991-ed60-a6becf3458c2"
-                    data-wf-variant-state="base"
-                    className="accordion-item"
-                  >
-                    <div className="accordion-item-inner">
-                      <div className="bg-acc"></div>
-                      <div className="accordion-header accordion-action1">
-                        <div className="step">
-                          <div>
-                            01
-                            <br
-                              data-wf-component-id="c477ffc5-8bd0-d991-ed60-a6becf3458c2"
-                              data-wf-variant-state="base"
-                            />
-                          </div>
-                        </div>
-                        <div className="accordion-title">What kind of clients do you work with?</div>
-                        <div className="accordion-icon">
-                          <div className="accordion-icon-plus _1"></div>
-                          <div className="accordion-icon-plus _2"></div>
-                        </div>
-                      </div>
-                      <div className="accordion-content">
-                        <div className="accordion-content-inner">
-                          <div>
-                            We work with ambitious businesses, growing brands, and creative teams looking for
-                            thoughtful design solutions that communicate their ideas clearly and create
-                            meaningful experiences for their audiences.
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div
-                    data-wf--accordion-item--variant="base"
-                    data-wf-component-id="c477ffc5-8bd0-d991-ed60-a6becf3458c2"
-                    data-wf-variant-state="base"
-                    className="accordion-item"
-                  >
-                    <div className="accordion-item-inner">
-                      <div className="bg-acc"></div>
-                      <div className="accordion-header accordion-action1">
-                        <div className="step">
-                          <div>02</div>
-                        </div>
-                        <div className="accordion-title">What services do you offer?</div>
-                        <div className="accordion-icon">
-                          <div className="accordion-icon-plus _1"></div>
-                          <div className="accordion-icon-plus _2"></div>
-                        </div>
-                      </div>
-                      <div className="accordion-content">
-                        <div className="accordion-content-inner">
-                          <div>
-                            Our services cover strategy, branding, digital design, creative direction, and
-                            visual experiences, providing flexible solutions tailored to each project's unique
-                            goals, audience, and requirements.
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div
-                    data-wf--accordion-item--variant="base"
-                    data-wf-component-id="c477ffc5-8bd0-d991-ed60-a6becf3458c2"
-                    data-wf-variant-state="base"
-                    className="accordion-item"
-                  >
-                    <div className="accordion-item-inner">
-                      <div className="bg-acc"></div>
-                      <div className="accordion-header accordion-action1">
-                        <div className="step">
-                          <div>03</div>
-                        </div>
-                        <div className="accordion-title">How do you approach each project?</div>
-                        <div className="accordion-icon">
-                          <div className="accordion-icon-plus _1"></div>
-                          <div className="accordion-icon-plus _2"></div>
-                        </div>
-                      </div>
-                      <div className="accordion-content">
-                        <div className="accordion-content-inner">
-                          <div>
-                            We start by understanding your goals, audience, and challenges before developing a
-                            clear creative direction, refining ideas through collaboration, and delivering a
-                            thoughtful, purposeful final solution.
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div
-                    data-wf--accordion-item--variant="base"
-                    data-wf-component-id="c477ffc5-8bd0-d991-ed60-a6becf3458c2"
-                    data-wf-variant-state="base"
-                    className="accordion-item"
-                  >
-                    <div className="accordion-item-inner">
-                      <div className="bg-acc"></div>
-                      <div className="accordion-header accordion-action1">
-                        <div className="step">
-                          <div>04</div>
-                        </div>
-                        <div className="accordion-title">How long does a project usually take?</div>
-                        <div className="accordion-icon">
-                          <div className="accordion-icon-plus _1"></div>
-                          <div className="accordion-icon-plus _2"></div>
-                        </div>
-                      </div>
-                      <div className="accordion-content">
-                        <div className="accordion-content-inner">
-                          <div>
-                            Project timelines vary depending on the scope and complexity, but we establish
-                            clear milestones from the beginning to keep the process organized, transparent,
-                            and moving forward efficiently.
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                      ))}
+                    </Fragment>
+                  ))}
                 </div>
                 <div className="faqs-col-2">
                   <img src="/images/f3.webp" loading="lazy" alt="Faq" />

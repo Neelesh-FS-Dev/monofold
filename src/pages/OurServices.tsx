@@ -1,3 +1,4 @@
+import { serviceOverviews } from '../data/serviceOverviews';
 import { SiteHeader } from '../components/layout/SiteHeader';
 import { Button } from '../components/ui/Button';
 import { SiteSidebarDrawer } from '../components/layout/SiteSidebarDrawer';
@@ -193,224 +194,41 @@ export default function OurServices() {
           </section>
           <section>
             <div className="svef-wrap">
-              <div className="svef-wrap-item _1">
-                <div className="service-list-wrap w-dyn-list">
-                  <div role="list" className="service-list w-dyn-items">
-                    <div role="listitem" className="service-item w-dyn-item">
-                      <div className="sv-count">1/4</div>
-                      <div className="svbg-overlay"></div>
-                      <img
-                        src="/images/sv14.webp"
-                        loading="lazy"
-                        alt=""
-                        sizes="100vw"
-                        srcSet="/images/sv14-p-500.webp 500w, /images/sv14-p-800.webp 800w, /images/sv14-p-1080.webp 1080w, /images/sv14-p-1600.webp 1600w, /images/sv14.webp 1920w"
-                        className="sv-background"
-                      />
-                      <div className="service-item-inner">
-                        <div className="sv-title">Brand Strategy</div>
-                        <div className="sv-description">
-                          We define clear brand directions through research, positioning, and strategic
-                          thinking that create a strong foundation for growth, helping brands communicate with
-                          greater clarity.
-                        </div>
-                        <div className="svft-list">
-                          <div className="svft-item">
-                            <div className="pm-dot-2"></div>
-                            <div>Guidelines</div>
+              {serviceOverviews.map((service) => (
+                <div key={service.index} className={`svef-wrap-item _${service.index}`}>
+                  <div className="service-list-wrap w-dyn-list">
+                    <div role="list" className="service-list w-dyn-items">
+                      <div role="listitem" className="service-item w-dyn-item">
+                        <div className="sv-count">{service.count}</div>
+                        <div className="svbg-overlay"></div>
+                        <img
+                          src={service.image}
+                          loading="lazy"
+                          alt=""
+                          sizes="100vw"
+                          srcSet={service.srcSet}
+                          className="sv-background"
+                        />
+                        <div className="service-item-inner">
+                          <div className="sv-title">{service.title}</div>
+                          <div className="sv-description">{service.description}</div>
+                          <div className="svft-list">
+                            {service.items.map((item) => (
+                              <div key={item} className="svft-item">
+                                <div className="pm-dot-2"></div>
+                                <div>{item}</div>
+                              </div>
+                            ))}
                           </div>
-                          <div className="svft-item">
-                            <div className="pm-dot-2"></div>
-                            <div>Mockup</div>
+                          <div className="sv-wrap-button">
+                            <Button href={service.href} label={service.label} />
                           </div>
-                          <div className="svft-item">
-                            <div className="pm-dot-2"></div>
-                            <div>Deck</div>
-                          </div>
-                          <div className="svft-item">
-                            <div className="pm-dot-2"></div>
-                            <div>Logo</div>
-                          </div>
-                          <div className="svft-item">
-                            <div className="pm-dot-2"></div>
-                            <div>Visual identity</div>
-                          </div>
-                          <div className="svft-item">
-                            <div className="pm-dot-2"></div>
-                            <div>Packaging</div>
-                          </div>
-                        </div>
-                        <div className="sv-wrap-button">
-                          <Button href="/services/brand-strategy" label="View more" />
                         </div>
                       </div>
                     </div>
                   </div>
                 </div>
-              </div>
-              <div className="svef-wrap-item _2">
-                <div className="service-list-wrap w-dyn-list">
-                  <div role="list" className="service-list w-dyn-items">
-                    <div role="listitem" className="service-item w-dyn-item">
-                      <div className="sv-count">2/4</div>
-                      <div className="svbg-overlay"></div>
-                      <img
-                        src="/images/sv15-2.webp"
-                        loading="lazy"
-                        alt=""
-                        sizes="100vw"
-                        srcSet="/images/sv15-p-500.webp 500w, /images/sv15-p-800.webp 800w, /images/sv15-p-1080.webp 1080w, /images/sv15-2.webp 1920w"
-                        className="sv-background"
-                      />
-                      <div className="service-item-inner">
-                        <div className="sv-title">Visual Identity</div>
-                        <div className="sv-description">
-                          We create distinctive visual systems that give brands a recognizable and consistent
-                          presence, bringing together typography, color, imagery, and detail with purpose.
-                        </div>
-                        <div className="svft-list">
-                          <div className="svft-item">
-                            <div className="pm-dot-2"></div>
-                            <div>Logo</div>
-                          </div>
-                          <div className="svft-item">
-                            <div className="pm-dot-2"></div>
-                            <div>Packaging</div>
-                          </div>
-                          <div className="svft-item">
-                            <div className="pm-dot-2"></div>
-                            <div>Deck</div>
-                          </div>
-                          <div className="svft-item">
-                            <div className="pm-dot-2"></div>
-                            <div>Mockup</div>
-                          </div>
-                          <div className="svft-item">
-                            <div className="pm-dot-2"></div>
-                            <div>Visual identity</div>
-                          </div>
-                          <div className="svft-item">
-                            <div className="pm-dot-2"></div>
-                            <div>Guidelines</div>
-                          </div>
-                        </div>
-                        <div className="sv-wrap-button">
-                          <Button href="/services/visual-identity" label="View more" />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="svef-wrap-item _3">
-                <div className="service-list-wrap w-dyn-list">
-                  <div role="list" className="service-list w-dyn-items">
-                    <div role="listitem" className="service-item w-dyn-item">
-                      <div className="sv-count">3/4</div>
-                      <div className="svbg-overlay"></div>
-                      <img
-                        src="/images/sv16.webp"
-                        loading="lazy"
-                        alt=""
-                        sizes="100vw"
-                        srcSet="/images/sv16-p-500.webp 500w, /images/sv16-p-800.webp 800w, /images/sv16-p-1080.webp 1080w, /images/sv16-p-1600.webp 1600w, /images/sv16.webp 1920w"
-                        className="sv-background"
-                      />
-                      <div className="service-item-inner">
-                        <div className="sv-title">Web Design</div>
-                        <div className="sv-description">
-                          We craft intuitive digital experiences that balance visual clarity, thoughtful
-                          interactions, and seamless navigation while staying true to each brand’s unique
-                          character.
-                        </div>
-                        <div className="svft-list">
-                          <div className="svft-item">
-                            <div className="pm-dot-2"></div>
-                            <div>Visual identity</div>
-                          </div>
-                          <div className="svft-item">
-                            <div className="pm-dot-2"></div>
-                            <div>Mockup</div>
-                          </div>
-                          <div className="svft-item">
-                            <div className="pm-dot-2"></div>
-                            <div>Guidelines</div>
-                          </div>
-                          <div className="svft-item">
-                            <div className="pm-dot-2"></div>
-                            <div>Deck</div>
-                          </div>
-                          <div className="svft-item">
-                            <div className="pm-dot-2"></div>
-                            <div>Packaging</div>
-                          </div>
-                          <div className="svft-item">
-                            <div className="pm-dot-2"></div>
-                            <div>Logo</div>
-                          </div>
-                        </div>
-                        <div className="sv-wrap-button">
-                          <Button href="/services/web-design" label="View more" />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="svef-wrap-item _4">
-                <div className="service-list-wrap w-dyn-list">
-                  <div role="list" className="service-list w-dyn-items">
-                    <div role="listitem" className="service-item w-dyn-item">
-                      <div className="sv-count">4/4</div>
-                      <div className="svbg-overlay"></div>
-                      <img
-                        src="/images/sv17.webp"
-                        loading="lazy"
-                        alt=""
-                        sizes="100vw"
-                        srcSet="/images/sv17-p-500.webp 500w, /images/sv17-p-800.webp 800w, /images/sv17-p-1080.webp 1080w, /images/sv17-p-1600.webp 1600w, /images/sv17.webp 1920w"
-                        className="sv-background"
-                      />
-                      <div className="service-item-inner">
-                        <div className="sv-title">Web Development</div>
-                        <div className="sv-description">
-                          We bring ideas to life through responsive, reliable, and high-performing digital
-                          experiences, built to work seamlessly across devices, screens, and interactions.
-                        </div>
-                        <div className="svft-list">
-                          <div className="svft-item">
-                            <div className="pm-dot-2"></div>
-                            <div>Deck</div>
-                          </div>
-                          <div className="svft-item">
-                            <div className="pm-dot-2"></div>
-                            <div>Mockup</div>
-                          </div>
-                          <div className="svft-item">
-                            <div className="pm-dot-2"></div>
-                            <div>Packaging</div>
-                          </div>
-                          <div className="svft-item">
-                            <div className="pm-dot-2"></div>
-                            <div>Guidelines</div>
-                          </div>
-                          <div className="svft-item">
-                            <div className="pm-dot-2"></div>
-                            <div>Visual identity</div>
-                          </div>
-                          <div className="svft-item">
-                            <div className="pm-dot-2"></div>
-                            <div>Logo</div>
-                          </div>
-                        </div>
-                        <div className="sv-wrap-button">
-                          <Button href="/services/web-development" label="View more" />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              ))}
               <div className="svef-wrap-heading">
                 <div className="heading-component light-left">
                   <div className="subtitle-slip subtitle light-left-2">

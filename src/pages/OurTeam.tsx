@@ -1,3 +1,4 @@
+import { ourTeamPanes } from '../data/ourTeamPanes';
 import { Button } from '../components/ui/Button';
 import { SiteSidebarDrawer } from '../components/layout/SiteSidebarDrawer';
 import { SiteFooter } from '../components/layout/SiteFooter';
@@ -128,322 +129,46 @@ export default function OurTeam() {
                   </a>
                 </div>
                 <div className="w-tab-content">
-                  <div data-w-tab="All" className="w-tab-pane w--tab-active">
-                    <div className="team-list-wrap w-dyn-list">
-                      <div role="list" className="team-list w-dyn-items">
-                        <div role="listitem" className="team-item fade-in-up w-dyn-item">
-                          <div className="team-item-inner">
-                            <a href="/team/olivia-parker" className="post-link-box w-inline-block">
-                              <div>Link Box</div>
-                            </a>
-                            <img
-                              src="/images/t2-2.webp"
-                              loading="lazy"
-                              alt="Olivia Parker"
-                              className="team-item-image"
-                            />
-                            <div className="team-item-content">
-                              <div className="ti-skill-content">
-                                <div className="ti-name">Olivia Parker</div>
-                                <div className="ti-skill-wrap">
-                                  <div className="pm-dot-2"></div>
-                                  <div className="ti-skill">Creative Director</div>
+                  {ourTeamPanes.map((pane) => (
+                    <div
+                      key={pane.tab}
+                      data-w-tab={pane.tab}
+                      className={pane.active ? 'w-tab-pane w--tab-active' : 'w-tab-pane'}
+                    >
+                      <div className="team-list-wrap w-dyn-list">
+                        <div role="list" className="team-list w-dyn-items">
+                          {pane.members.map((member) => (
+                            <div
+                              key={member.slug}
+                              role="listitem"
+                              className="team-item fade-in-up w-dyn-item"
+                            >
+                              <div className="team-item-inner">
+                                <a href={`/team/${member.slug}`} className="post-link-box w-inline-block">
+                                  <div>Link Box</div>
+                                </a>
+                                <img
+                                  src={member.image}
+                                  loading="lazy"
+                                  alt={member.name}
+                                  className="team-item-image"
+                                />
+                                <div className="team-item-content">
+                                  <div className="ti-skill-content">
+                                    <div className="ti-name">{member.name}</div>
+                                    <div className="ti-skill-wrap">
+                                      <div className="pm-dot-2"></div>
+                                      <div className="ti-skill">{member.role}</div>
+                                    </div>
+                                  </div>
                                 </div>
                               </div>
                             </div>
-                          </div>
-                        </div>
-                        <div role="listitem" className="team-item fade-in-up w-dyn-item">
-                          <div className="team-item-inner">
-                            <a href="/team/lucas-anderson" className="post-link-box w-inline-block">
-                              <div>Link Box</div>
-                            </a>
-                            <img
-                              src="/images/t3-2.webp"
-                              loading="lazy"
-                              alt="Lucas Anderson"
-                              className="team-item-image"
-                            />
-                            <div className="team-item-content">
-                              <div className="ti-skill-content">
-                                <div className="ti-name">Lucas Anderson</div>
-                                <div className="ti-skill-wrap">
-                                  <div className="pm-dot-2"></div>
-                                  <div className="ti-skill">UX/UI Designer</div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                        <div role="listitem" className="team-item fade-in-up w-dyn-item">
-                          <div className="team-item-inner">
-                            <a href="/team/daniel-carter" className="post-link-box w-inline-block">
-                              <div>Link Box</div>
-                            </a>
-                            <img
-                              src="/images/t4-2.webp"
-                              loading="lazy"
-                              alt="Daniel Carter"
-                              className="team-item-image"
-                            />
-                            <div className="team-item-content">
-                              <div className="ti-skill-content">
-                                <div className="ti-name">Daniel Carter</div>
-                                <div className="ti-skill-wrap">
-                                  <div className="pm-dot-2"></div>
-                                  <div className="ti-skill">Design Director</div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                        <div role="listitem" className="team-item fade-in-up w-dyn-item">
-                          <div className="team-item-inner">
-                            <a href="/team/maya-bennet" className="post-link-box w-inline-block">
-                              <div>Link Box</div>
-                            </a>
-                            <img
-                              src="/images/t5.webp"
-                              loading="lazy"
-                              alt="Maya Bennet"
-                              className="team-item-image"
-                            />
-                            <div className="team-item-content">
-                              <div className="ti-skill-content">
-                                <div className="ti-name">Maya Bennet</div>
-                                <div className="ti-skill-wrap">
-                                  <div className="pm-dot-2"></div>
-                                  <div className="ti-skill">Creative Developer</div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                        <div role="listitem" className="team-item fade-in-up w-dyn-item">
-                          <div className="team-item-inner">
-                            <a href="/team/ethan-brooks" className="post-link-box w-inline-block">
-                              <div>Link Box</div>
-                            </a>
-                            <img
-                              src="/images/t6-2.webp"
-                              loading="lazy"
-                              alt="Ethan Brooks"
-                              className="team-item-image"
-                            />
-                            <div className="team-item-content">
-                              <div className="ti-skill-content">
-                                <div className="ti-name">Ethan Brooks</div>
-                                <div className="ti-skill-wrap">
-                                  <div className="pm-dot-2"></div>
-                                  <div className="ti-skill">Brand Strategist</div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                        <div role="listitem" className="team-item fade-in-up w-dyn-item">
-                          <div className="team-item-inner">
-                            <a href="/team/noah-williams" className="post-link-box w-inline-block">
-                              <div>Link Box</div>
-                            </a>
-                            <img
-                              src="/images/t7.webp"
-                              loading="lazy"
-                              alt="Noah Williams"
-                              className="team-item-image"
-                            />
-                            <div className="team-item-content">
-                              <div className="ti-skill-content">
-                                <div className="ti-name">Noah Williams</div>
-                                <div className="ti-skill-wrap">
-                                  <div className="pm-dot-2"></div>
-                                  <div className="ti-skill">Creative Developer</div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
+                          ))}
                         </div>
                       </div>
                     </div>
-                  </div>
-                  <div data-w-tab="Tab 3" className="w-tab-pane">
-                    <div className="team-list-wrap w-dyn-list">
-                      <div role="list" className="team-list w-dyn-items">
-                        <div role="listitem" className="team-item fade-in-up w-dyn-item">
-                          <div className="team-item-inner">
-                            <a href="/team/olivia-parker" className="post-link-box w-inline-block">
-                              <div>Link Box</div>
-                            </a>
-                            <img
-                              src="/images/t2-2.webp"
-                              loading="lazy"
-                              alt="Olivia Parker"
-                              className="team-item-image"
-                            />
-                            <div className="team-item-content">
-                              <div className="ti-skill-content">
-                                <div className="ti-name">Olivia Parker</div>
-                                <div className="ti-skill-wrap">
-                                  <div className="pm-dot-2"></div>
-                                  <div className="ti-skill">Creative Director</div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                        <div role="listitem" className="team-item fade-in-up w-dyn-item">
-                          <div className="team-item-inner">
-                            <a href="/team/maya-bennet" className="post-link-box w-inline-block">
-                              <div>Link Box</div>
-                            </a>
-                            <img
-                              src="/images/t5.webp"
-                              loading="lazy"
-                              alt="Maya Bennet"
-                              className="team-item-image"
-                            />
-                            <div className="team-item-content">
-                              <div className="ti-skill-content">
-                                <div className="ti-name">Maya Bennet</div>
-                                <div className="ti-skill-wrap">
-                                  <div className="pm-dot-2"></div>
-                                  <div className="ti-skill">Creative Developer</div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                        <div role="listitem" className="team-item fade-in-up w-dyn-item">
-                          <div className="team-item-inner">
-                            <a href="/team/noah-williams" className="post-link-box w-inline-block">
-                              <div>Link Box</div>
-                            </a>
-                            <img
-                              src="/images/t7.webp"
-                              loading="lazy"
-                              alt="Noah Williams"
-                              className="team-item-image"
-                            />
-                            <div className="team-item-content">
-                              <div className="ti-skill-content">
-                                <div className="ti-name">Noah Williams</div>
-                                <div className="ti-skill-wrap">
-                                  <div className="pm-dot-2"></div>
-                                  <div className="ti-skill">Creative Developer</div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div data-w-tab="Tab 4" className="w-tab-pane">
-                    <div className="team-list-wrap w-dyn-list">
-                      <div role="list" className="team-list w-dyn-items">
-                        <div role="listitem" className="team-item fade-in-up w-dyn-item">
-                          <div className="team-item-inner">
-                            <a href="/team/maya-bennet" className="post-link-box w-inline-block">
-                              <div>Link Box</div>
-                            </a>
-                            <img
-                              src="/images/t5.webp"
-                              loading="lazy"
-                              alt="Maya Bennet"
-                              className="team-item-image"
-                            />
-                            <div className="team-item-content">
-                              <div className="ti-skill-content">
-                                <div className="ti-name">Maya Bennet</div>
-                                <div className="ti-skill-wrap">
-                                  <div className="pm-dot-2"></div>
-                                  <div className="ti-skill">Creative Developer</div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                        <div role="listitem" className="team-item fade-in-up w-dyn-item">
-                          <div className="team-item-inner">
-                            <a href="/team/noah-williams" className="post-link-box w-inline-block">
-                              <div>Link Box</div>
-                            </a>
-                            <img
-                              src="/images/t7.webp"
-                              loading="lazy"
-                              alt="Noah Williams"
-                              className="team-item-image"
-                            />
-                            <div className="team-item-content">
-                              <div className="ti-skill-content">
-                                <div className="ti-name">Noah Williams</div>
-                                <div className="ti-skill-wrap">
-                                  <div className="pm-dot-2"></div>
-                                  <div className="ti-skill">Creative Developer</div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div data-w-tab="Tab 5" className="w-tab-pane">
-                    <div className="team-list-wrap w-dyn-list">
-                      <div role="list" className="team-list w-dyn-items">
-                        <div role="listitem" className="team-item fade-in-up w-dyn-item">
-                          <div className="team-item-inner">
-                            <a href="/team/lucas-anderson" className="post-link-box w-inline-block">
-                              <div>Link Box</div>
-                            </a>
-                            <img
-                              src="/images/t3-2.webp"
-                              loading="lazy"
-                              alt="Lucas Anderson"
-                              className="team-item-image"
-                            />
-                            <div className="team-item-content">
-                              <div className="ti-skill-content">
-                                <div className="ti-name">Lucas Anderson</div>
-                                <div className="ti-skill-wrap">
-                                  <div className="pm-dot-2"></div>
-                                  <div className="ti-skill">UX/UI Designer</div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div data-w-tab="Tab 6" className="w-tab-pane">
-                    <div className="team-list-wrap w-dyn-list">
-                      <div role="list" className="team-list w-dyn-items">
-                        <div role="listitem" className="team-item fade-in-up w-dyn-item">
-                          <div className="team-item-inner">
-                            <a href="/team/ethan-brooks" className="post-link-box w-inline-block">
-                              <div>Link Box</div>
-                            </a>
-                            <img
-                              src="/images/t6-2.webp"
-                              loading="lazy"
-                              alt="Ethan Brooks"
-                              className="team-item-image"
-                            />
-                            <div className="team-item-content">
-                              <div className="ti-skill-content">
-                                <div className="ti-name">Ethan Brooks</div>
-                                <div className="ti-skill-wrap">
-                                  <div className="pm-dot-2"></div>
-                                  <div className="ti-skill">Brand Strategist</div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                  ))}
                 </div>
               </div>
             </div>

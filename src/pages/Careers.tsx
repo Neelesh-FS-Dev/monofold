@@ -1,3 +1,4 @@
+import { careerJobs } from '../data/careers';
 import { Button } from '../components/ui/Button';
 import { SiteSidebarDrawer } from '../components/layout/SiteSidebarDrawer';
 import { SiteFooter } from '../components/layout/SiteFooter';
@@ -237,174 +238,31 @@ export default function Careers() {
             <div className="w-layout-blockcontainer container w-container">
               <div className="career-list-wrap w-dyn-list">
                 <div role="list" className="career-list w-dyn-items">
-                  <div role="listitem" className="career-item w-dyn-item">
-                    <div className="career-item-inner">
-                      <div className="cri-time">Full-Time / Berlin</div>
-                      <div className="cri-title">Product Designer</div>
-                      <div className="cri-meta">
-                        <div className="cri-meta-col">
-                          <div className="cri-meta-label">
-                            <div className="pm-dot-2 _2"></div>
-                            <div>Guidelines</div>
+                  {careerJobs.map((job) => (
+                    <div key={job.href} role="listitem" className="career-item w-dyn-item">
+                      <div className="career-item-inner">
+                        <div className="cri-time">{job.time}</div>
+                        <div className="cri-title">{job.title}</div>
+                        <div className="cri-meta">
+                          <div className="cri-meta-col">
+                            <div className="cri-meta-label">
+                              <div className="pm-dot-2 _2"></div>
+                              <div>Guidelines</div>
+                            </div>
+                            <div className="cri-meta-text">{job.pay}</div>
                           </div>
-                          <div className="cri-meta-text">$5.5k / Month</div>
-                        </div>
-                        <div className="cri-meta-col _2">
-                          <div className="cri-meta-label">
-                            <div className="pm-dot-2 _2"></div>
-                            <div>SKILLS</div>
+                          <div className="cri-meta-col _2">
+                            <div className="cri-meta-label">
+                              <div className="pm-dot-2 _2"></div>
+                              <div>SKILLS</div>
+                            </div>
+                            <div className="cri-meta-text">{job.skills}</div>
                           </div>
-                          <div className="cri-meta-text">Product Design, Figma, Research, Prototyping</div>
                         </div>
+                        <Button href={job.href} label="APPLY NOW" variant="base-light-full-width" />
                       </div>
-                      <Button
-                        href="/careers/product-designer"
-                        label="APPLY NOW"
-                        variant="base-light-full-width"
-                      />
                     </div>
-                  </div>
-                  <div role="listitem" className="career-item w-dyn-item">
-                    <div className="career-item-inner">
-                      <div className="cri-time">Full-Time / New York Hub</div>
-                      <div className="cri-title">Backend Engineer</div>
-                      <div className="cri-meta">
-                        <div className="cri-meta-col">
-                          <div className="cri-meta-label">
-                            <div className="pm-dot-2 _2"></div>
-                            <div>Guidelines</div>
-                          </div>
-                          <div className="cri-meta-text">$8k / Month</div>
-                        </div>
-                        <div className="cri-meta-col _2">
-                          <div className="cri-meta-label">
-                            <div className="pm-dot-2 _2"></div>
-                            <div>SKILLS</div>
-                          </div>
-                          <div className="cri-meta-text">Node.js, PostgreSQL, APIs</div>
-                        </div>
-                      </div>
-                      <Button
-                        href="/careers/backend-engineer"
-                        label="APPLY NOW"
-                        variant="base-light-full-width"
-                      />
-                    </div>
-                  </div>
-                  <div role="listitem" className="career-item w-dyn-item">
-                    <div className="career-item-inner">
-                      <div className="cri-time">Part-Time / New York Hub</div>
-                      <div className="cri-title">Content Strategist</div>
-                      <div className="cri-meta">
-                        <div className="cri-meta-col">
-                          <div className="cri-meta-label">
-                            <div className="pm-dot-2 _2"></div>
-                            <div>Guidelines</div>
-                          </div>
-                          <div className="cri-meta-text">$4k / Month</div>
-                        </div>
-                        <div className="cri-meta-col _2">
-                          <div className="cri-meta-label">
-                            <div className="pm-dot-2 _2"></div>
-                            <div>SKILLS</div>
-                          </div>
-                          <div className="cri-meta-text">Copywriting, SEO, Content Strategy, Editing</div>
-                        </div>
-                      </div>
-                      <Button
-                        href="/careers/content-strategist"
-                        label="APPLY NOW"
-                        variant="base-light-full-width"
-                      />
-                    </div>
-                  </div>
-                  <div role="listitem" className="career-item w-dyn-item">
-                    <div className="career-item-inner">
-                      <div className="cri-time">Full-Time / New York Hub</div>
-                      <div className="cri-title">Creative Strategist</div>
-                      <div className="cri-meta">
-                        <div className="cri-meta-col">
-                          <div className="cri-meta-label">
-                            <div className="pm-dot-2 _2"></div>
-                            <div>Guidelines</div>
-                          </div>
-                          <div className="cri-meta-text">$6k / Month</div>
-                        </div>
-                        <div className="cri-meta-col _2">
-                          <div className="cri-meta-label">
-                            <div className="pm-dot-2 _2"></div>
-                            <div>SKILLS</div>
-                          </div>
-                          <div className="cri-meta-text">
-                            Brand Strategy, Research, Positioning, Storytelling
-                          </div>
-                        </div>
-                      </div>
-                      <Button
-                        href="/careers/creative-strategist"
-                        label="APPLY NOW"
-                        variant="base-light-full-width"
-                      />
-                    </div>
-                  </div>
-                  <div role="listitem" className="career-item w-dyn-item">
-                    <div className="career-item-inner">
-                      <div className="cri-time">Part-Time / New York Hub</div>
-                      <div className="cri-title">Content Designer</div>
-                      <div className="cri-meta">
-                        <div className="cri-meta-col">
-                          <div className="cri-meta-label">
-                            <div className="pm-dot-2 _2"></div>
-                            <div>Guidelines</div>
-                          </div>
-                          <div className="cri-meta-text">$8k / Month</div>
-                        </div>
-                        <div className="cri-meta-col _2">
-                          <div className="cri-meta-label">
-                            <div className="pm-dot-2 _2"></div>
-                            <div>SKILLS</div>
-                          </div>
-                          <div className="cri-meta-text">
-                            Copywriting, Content Strategy, Editorial, Social
-                          </div>
-                        </div>
-                      </div>
-                      <Button
-                        href="/careers/content-designer"
-                        label="APPLY NOW"
-                        variant="base-light-full-width"
-                      />
-                    </div>
-                  </div>
-                  <div role="listitem" className="career-item w-dyn-item">
-                    <div className="career-item-inner">
-                      <div className="cri-time">Full-Time / New York Hub</div>
-                      <div className="cri-title">Art Director</div>
-                      <div className="cri-meta">
-                        <div className="cri-meta-col">
-                          <div className="cri-meta-label">
-                            <div className="pm-dot-2 _2"></div>
-                            <div>Guidelines</div>
-                          </div>
-                          <div className="cri-meta-text">$8k / Month</div>
-                        </div>
-                        <div className="cri-meta-col _2">
-                          <div className="cri-meta-label">
-                            <div className="pm-dot-2 _2"></div>
-                            <div>SKILLS</div>
-                          </div>
-                          <div className="cri-meta-text">
-                            Art Direction, Campaigns, Visual Concepts, Branding
-                          </div>
-                        </div>
-                      </div>
-                      <Button
-                        href="/careers/art-director"
-                        label="APPLY NOW"
-                        variant="base-light-full-width"
-                      />
-                    </div>
-                  </div>
+                  ))}
                 </div>
               </div>
             </div>

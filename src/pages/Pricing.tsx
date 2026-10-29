@@ -1,3 +1,4 @@
+import { pricingPlans } from '../data/pricingPlans';
 import { Button } from '../components/ui/Button';
 import { SiteSidebarDrawer } from '../components/layout/SiteSidebarDrawer';
 import { SiteFooter } from '../components/layout/SiteFooter';
@@ -103,110 +104,37 @@ export default function Pricing() {
                   </h2>
                 </div>
                 <div className="wrap-pricing">
-                  <div className="pr-item fade-in-up">
-                    <div className="pricing-item">
-                      <div className="pi-top">
-                        <div className="pr-icon">
-                          <img src="/images/p1.svg" loading="lazy" alt="ic" />
+                  {pricingPlans.map((plan) => (
+                    <div key={plan.name} className={plan.wrapClass}>
+                      <div className={plan.innerClass}>
+                        <div className="pi-top">
+                          <div className="pr-icon">
+                            <img src={plan.icon} loading="lazy" alt="ic" />
+                          </div>
+                          <div className="pr-plan">{plan.name}</div>
                         </div>
-                        <div className="pr-plan">Starter</div>
-                      </div>
-                      <div className="pi-price">
-                        <div className="pi-pr">$299</div>
-                        <div className="pi-time">/ Month</div>
-                      </div>
-                      <div className="pi-description">
-                        A focused creative package for brands looking to establish a distinctive and
-                        consistent digital presence.
-                      </div>
-                      <div className="pi-feature">
-                        <img src="/images/check.svg" loading="lazy" alt="check" />
-                        <div>Creative direction & strategy</div>
-                      </div>
-                      <div className="pi-feature">
-                        <img src="/images/check.svg" loading="lazy" alt="check" />
-                        <div>Custom visual design</div>
-                      </div>
-                      <div className="pi-feature">
-                        <img src="/images/check.svg" loading="lazy" alt="check" />
-                        <div>Up to 2 revision rounds</div>
-                      </div>
-                      <div className="pi-feature last">
-                        <img src="/images/check.svg" loading="lazy" alt="check" />
-                        <div>Project delivery support</div>
-                      </div>
-                      <Button href="/contact-us" label="Get started now" variant="full-width" />
-                    </div>
-                  </div>
-                  <div className="pr-item fade-in-up-2">
-                    <div className="pricing-item _2">
-                      <div className="pi-top">
-                        <div className="pr-icon">
-                          <img src="/images/p2.svg" loading="lazy" alt="ic" />
+                        <div className="pi-price">
+                          <div className="pi-pr">{plan.price}</div>
+                          <div className="pi-time">{plan.period}</div>
                         </div>
-                        <div className="pr-plan">Signature</div>
+                        <div className="pi-description">{plan.description}</div>
+                        {plan.features.map((feature, index) => (
+                          <div
+                            key={feature}
+                            className={index === plan.features.length - 1 ? 'pi-feature last' : 'pi-feature'}
+                          >
+                            <img src="/images/check.svg" loading="lazy" alt="check" />
+                            <div>{feature}</div>
+                          </div>
+                        ))}
+                        <Button
+                          href={plan.button.href}
+                          label={plan.button.label}
+                          variant={plan.button.variant}
+                        />
                       </div>
-                      <div className="pi-price">
-                        <div className="pi-pr">$399</div>
-                        <div className="pi-time">/ Month</div>
-                      </div>
-                      <div className="pi-description">
-                        A complete creative experience for ambitious brands seeking a refined digital presence
-                        built.
-                      </div>
-                      <div className="pi-feature">
-                        <img src="/images/check.svg" loading="lazy" alt="check" />
-                        <div>Full creative direction</div>
-                      </div>
-                      <div className="pi-feature">
-                        <img src="/images/check.svg" loading="lazy" alt="check" />
-                        <div>Brand & visual identity</div>
-                      </div>
-                      <div className="pi-feature">
-                        <img src="/images/check.svg" loading="lazy" alt="check" />
-                        <div>Custom website design</div>
-                      </div>
-                      <div className="pi-feature last">
-                        <img src="/images/check.svg" loading="lazy" alt="check" />
-                        <div>Motion & interaction</div>
-                      </div>
-                      <Button href="/contact-us" label="Get started now" variant="full-width" />
                     </div>
-                  </div>
-                  <div className="pr-item _3 fade-in-up-4">
-                    <div className="pricing-item _3">
-                      <div className="pi-top">
-                        <div className="pr-icon">
-                          <img src="/images/p3.svg" loading="lazy" alt="ic" />
-                        </div>
-                        <div className="pr-plan">Scale</div>
-                      </div>
-                      <div className="pi-price">
-                        <div className="pi-pr">$599</div>
-                        <div className="pi-time">/ Month</div>
-                      </div>
-                      <div className="pi-description">
-                        A flexible creative package for growing brands ready to expand their digital presence.
-                      </div>
-                      <div className="pi-feature">
-                        <img src="/images/check.svg" loading="lazy" alt="check" />
-                        <div>Extended creative direction</div>
-                      </div>
-                      <div className="pi-feature">
-                        <img src="/images/check.svg" loading="lazy" alt="check" />
-                        <div>Brand & visual identity</div>
-                      </div>
-                      <div className="pi-feature">
-                        <img src="/images/check.svg" loading="lazy" alt="check" />
-                        <div>Custom website design</div>
-                      </div>
-                      <div className="pi-feature last">
-                        <img src="/images/check.svg" loading="lazy" alt="check" />
-                        <div>Ongoing design support</div>
-                      </div>
-                      <Button href="/contact-us" label="Get started now" variant="full-width" />
-                    </div>
-                  </div>
+                  ))}
                 </div>
               </div>
             </div>
