@@ -15,10 +15,10 @@ npm run format     # prettier over src/ and index.html
 
 ## Layout
 
-- `src/routes.tsx`: route table. Each page is a lazy-loaded route, with the same URL as the original page (`/pricing`, `/post/...`).
-- `src/lazyPages.ts`: lazy page imports used by the route table.
+- `src/app/routes.tsx`: route table. Each page is a lazy-loaded route, with the same URL as the original page (`/pricing`, `/post/...`).
+- `src/app/lazyPages.ts`: lazy page imports used by the route table.
 - `src/pages/`: one component per original HTML page, with markup converted to JSX.
-- `src/legacy/`: runtime that applies page head data (`<html>` attributes, head styles, meta tags) before render, then loads the original vendor scripts (jQuery, Webflow runtime, GSAP, Lenis) in their original order.
+- `src/runtime/`: runtime that applies page head data (`<html>` attributes, head styles, meta tags) before render, then loads the original vendor scripts (jQuery, Webflow runtime, GSAP, Lenis) in their original order.
 - `public/css`, `public/js`, `public/images`: the original stylesheet, vendor scripts and images, at the same paths.
 - `legacy/`: the original static site, kept as a reference until the migration is verified.
 

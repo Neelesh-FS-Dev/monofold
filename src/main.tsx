@@ -1,7 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import App from './App';
-import { applyPageHead } from './legacy/runtime';
+import App from './app/App';
+import { applyPageHead } from './runtime/runtime';
 
 // Head styles and <html> attributes must be in place before React paints the page.
 applyPageHead(window.location.pathname);

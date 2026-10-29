@@ -1,7 +1,7 @@
 // Generated from legacy/ during the React migration. Changes belong in the page components.
 import { Suspense } from 'react';
 import type { RouteObject } from 'react-router';
-import { RuntimeStarter } from './legacy/RuntimeStarter';
+import { RuntimeStarter } from '../runtime/RuntimeStarter';
 import {
   BackendEngineer,
   BrandStrategy,
